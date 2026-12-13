@@ -31,3 +31,6 @@ npm run typecheck
 - data/ - JSON menu data
 - screenshots/ - Assignment screenshots
 - package.json - Project configuration
+## Validation
+- Run npm run typecheck to check TypeScript types.
+- Run npm start to execute the application.
