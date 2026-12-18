@@ -1,0 +1,45 @@
+@baseUrl = http://localhost:8081/api
+
+### ทดสอบ API
+GET {{baseUrl}}/hello
+
+### 1. อ่านเมนูกาแฟทั้งหมด
+GET {{baseUrl}}/coffees
+
+### 2. อ่านเมนูกาแฟตาม ID
+GET {{baseUrl}}/coffees/1
+
+### 3. อ่าน ID ที่ไม่มีอยู่ (404 Not Found)
+GET {{baseUrl}}/coffees/999
+
+### 4. เพิ่มเมนูกาแฟ (201 Created)
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{
+  "name": "Green Tea",
+  "price": 45,
+  "type": "iced"
+}
+
+### 5. เพิ่มเมนูด้วยข้อมูลไม่ถูกต้อง (400 Bad Request)
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{
+  "name": "",
+  "price": "invalid",
+  "type": "hot"
+}
+
+### 6. แก้ไขเมนูกาแฟ (200 OK)
+PATCH {{baseUrl}}/coffees/1
+Content-Type: application/json
+
+{
+  "price": 60,
+  "available": false
+}
+
+### 7. ลบเมนูกาแฟ (204 No Content)
+DELETE {{baseUrl}}/coffees/5
